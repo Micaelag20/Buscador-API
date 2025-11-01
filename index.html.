@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador de Pokémon</title>
+</head>
+<body>
+  <h1>Buscador de Pokémon</h1>
+  <input id="query" type="text" placeholder="Nombre o id (p. ej. Charmander o 12)">
+  <button id="searchBtn">Buscar</button>
+  <div id="result" aria-live="polite"></div>
+
+  <script>
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const pokemonName = document.getElementById('query').value.toLowerCase();
+      const url = `https://pokeapi.co/api/v2/pokemon/${pokemonName}`;
+
+      fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('No se ha encontrado el Pokémon');
+          }
+          return response.json();
+        })
+        .then(data => {
+          const resultDiv = document.getElementById('result');
+          resultDiv.innerHTML = `
+            <h2>${data.name}</h2>
+            <img src="${data.sprites.front_default}" alt="${data.name}">
+            <p>Altura: ${data.height}</p>
+            <p>Peso: ${data.weight}</p>
+          `;
+        })
+        .catch(error => {
+          document.getElementById('result').innerHTML = `<p>${error.message}</p>`;
+        });
+    });
+  </script>
+</body>
+</html>
